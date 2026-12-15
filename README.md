@@ -1,12 +1,12 @@
-# Damped Pendulum Simulation & Animation (Euler vs. SciPy)
+# Damped Pendulum Simulation & Animation
 
-A from-scratch Python numerical simulation and real-time animation of a **nonlinear damped simple pendulum**. This project implements a custom **Forward Euler** integrator, compares its accuracy and phase-space behavior against **SciPy's `solve_ivp` (`RK45`)** across three time steps, and animates the physical motion alongside the $\theta(t)$ trajectory using **Matplotlib**.
+A from-scratch Python numerical simulation and real-time animation of a **nonlinear damped simple pendulum**. This project implements a custom **Forward Euler** integrator, compares its accuracy and phase-space behavior against **SciPy's `solve_ivp`** across three time steps, and animates the physical motion alongside the $\theta(t)$ trajectory using **Matplotlib**.
 
 ---
 
-## Visual Intuition (Looping Animations)
+## Visual Intuition
 
-Both animations below are adapted from Grant Sanderson's (*3Blue1Brown*) visual introduction to ordinary differential equations ([*Differential equations, a tourist's guide | DE1*](https://www.youtube.com/watch?v=p_di4Zn4wz4)):
+Both animations below are adapted from *3Blue1Brown* visual introduction to ordinary differential equations ([*Differential equations, a tourist's guide | DE1*](https://www.youtube.com/watch?v=p_di4Zn4wz4)):
 
 <table>
   <tr>
@@ -15,7 +15,7 @@ Both animations below are adapted from Grant Sanderson's (*3Blue1Brown*) visual 
   </tr>
   <tr>
     <td align="center">
-      <img src="assets/pend-phase.gif" alt="3Blue1Brown Pendulum Phase Space Animation" width="100%" />
+      <img src="assets/pend-phase-small.gif" alt="3Blue1Brown Pendulum Phase Space Animation" width="100%" />
     </td>
     <td align="center">
       <img src="assets/euler-method.gif" alt="3Blue1Brown Euler Method Animation" width="100%" />
@@ -52,14 +52,14 @@ Both animations below are adapted from Grant Sanderson's (*3Blue1Brown*) visual 
 
 ---
 
-## What I Learned (6 Core Topics)
+## What I Learned
 
 ### 1. Pendulum Physics & Phase Space
 A damped pendulum of mass $m$, rod length $L$, gravity $g = 9.81\text{ m/s}^2$, and linear viscous damping $b$ is governed by a **2nd-order nonlinear ODE**:
 
 $$\frac{d^2\theta}{dt^2} + \frac{b}{m}\frac{d\theta}{dt} + \frac{g}{L}\sin(\theta) = 0$$
 
-- **Key insight:** Numerical ODE solvers operate on **1st-order** systems of the form $\frac{d\mathbf{y}}{dt} = f(t, \mathbf{y})$.
+- Numerical ODE solvers operate on **1st-order** systems of the form $\frac{d\mathbf{y}}{dt} = f(t, \mathbf{y})$.
 - By defining the state vector $\mathbf{y} = [\theta, \omega]$ where $\omega = \frac{d\theta}{dt}$, the 2nd-order equation splits into two coupled 1st-order equations:
 
 $$\frac{d\theta}{dt} = \omega, \qquad \frac{d\omega}{dt} = -\frac{b}{m}\omega - \frac{g}{L}\sin(\theta)$$
@@ -74,8 +74,7 @@ Forward Euler advances the state from step $n$ to $n+1$ over a fixed step size $
 $$\theta_{n+1} = \theta_n + \Delta t \cdot \omega_n$$
 $$\omega_{n+1} = \omega_n + \Delta t \cdot \left(-\frac{b}{m}\omega_n - \frac{g}{L}\sin(\theta_n)\right)$$
 
-- **Convergence:** Forward Euler has $O(\Delta t^2)$ local error per step and $O(\Delta t)$ global error over $[0, T]$. Halving $\Delta t$ cuts the error roughly in half.
-- **Energy drift:** Because it always steps along the *start-of-interval* tangent, Forward Euler is **not energy-conserving**—at coarse time steps (like $\Delta t = 0.1\text{ s}$), it overshoots turning points and decays too slowly compared to the true physics.
+- Because it always steps along the *start-of-interval* tangent, Forward Euler is **not energy-conserving**—at coarse time steps (like $\Delta t = 0.1\text{ s}$), it overshoots turning points and decays too slowly compared to the true physics.
 - **Three time steps tested:** `dt = 0.1 s` (coarse, visible phase lag & overshoot), `dt = 0.02 s` (medium), and `dt = 0.005 s` (fine, closely matching SciPy).
 
 ---
@@ -109,22 +108,6 @@ $$\omega_{n+1} = \omega_n + \Delta t \cdot \left(-\frac{b}{m}\omega_n - \frac{g}
 
 ---
 
-## Project Architecture & How Each Component / Library Is Used
-
-```mermaid
-flowchart LR
-    P["pendulum_physics.py<br/>(PendulumParams, pendulum_ode,<br/>euler_integrate, angle_to_cartesian)"]
-    C["compare_euler_scipy.py<br/>(3-dt comparison + error metrics)"]
-    A["animate_pendulum.py<br/>(50 fps FuncAnimation + GIF export)"]
-    O1["assets/euler_vs_scipy_comparison.png"]
-    O2["assets/damped_pendulum.gif"]
-
-    P --> C
-    P --> A
-    C --> O1
-    A --> O2
-```
-
 ### Libraries & Tools Used
 
 | Library / Module | Role in This Project | Specific Functions / Classes Used |
@@ -135,7 +118,7 @@ flowchart LR
 | **Matplotlib (`animation`)** | Frame-by-frame pendulum animation and GIF export | `matplotlib.animation.FuncAnimation`, `ani.save(..., writer="pillow")` |
 | **Python Standard Library** | Clean configuration, rolling trails, paths, and CLI flags | `dataclasses.dataclass`, `collections.deque`, `pathlib.Path`, `argparse.ArgumentParser` |
 
-### Repository Files
+### Repo Files
 
 | File | Purpose |
 | :--- | :--- |
@@ -144,51 +127,6 @@ flowchart LR
 | [`animate_pendulum.py`](animate_pendulum.py) | Animates SciPy (`RK45`) vs. coarse Euler (`dt = 0.08 s`) side-by-side with a fading motion trail and live $\theta(t)$ curve (`--save` exports `assets/damped_pendulum.gif`). |
 | [`Damped_Pendulum_Study_Guide.docx`](Damped_Pendulum_Study_Guide.docx) | Printable Word study guide containing the math derivations, study links, and submission checklist. |
 | [`requirements.txt`](requirements.txt) | Python dependencies (`numpy`, `scipy`, `matplotlib`). |
-
----
-
-## Assets Folder (Files to Add)
-
-Place your media files inside the `assets/` folder in the repository root using these exact filenames so every image and looping animation in this `README.md` renders properly:
-
-| Exact Path in Repo | What It Should Be | Source |
-| :--- | :--- | :--- |
-| `assets/pendulum_phase_space.gif` | Looping clip showing the pendulum phase-space vector field / spiral | Clipped from [3B1B DE1](https://www.youtube.com/watch?v=p_di4Zn4wz4) |
-| `assets/euler_method_3b1b.gif` | Looping clip showing Euler's method tangent stepping | Clipped from [3B1B DE1](https://www.youtube.com/watch?v=p_di4Zn4wz4) |
-| `assets/euler_vs_scipy_comparison.png` | Generated 3-time-step comparison plot | Auto-saved by `python compare_euler_scipy.py` |
-| `assets/damped_pendulum.gif` | Generated real-time pendulum animation | Auto-saved by `python animate_pendulum.py --save` |
-
-<details>
-<summary>Optional: How to convert clipped MP4 segments from 3B1B into crisp looping GIFs using ffmpeg</summary>
-
-```bash
-# Convert MP4 clip -> smooth, palette-optimized looping GIF (15 fps, 640px wide)
-ffmpeg -i clip.mp4 -vf "fps=15,scale=640:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" -loop 0 assets/pendulum_phase_space.gif
-```
-
-*(Setting `-loop 0` embeds infinite looping directly into the GIF file.)*
-
-</details>
-
----
-
-## Quick Start
-
-```bash
-# 1. Create and activate a virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Run the 3-time-step Euler vs. SciPy comparison plot
-python compare_euler_scipy.py
-
-# 4. Run the real-time pendulum animation (or add --save to export a GIF)
-python animate_pendulum.py
-python animate_pendulum.py --save
-```
 
 ---
 
