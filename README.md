@@ -97,14 +97,6 @@ Both animations below are adapted from *3Blue1Brown* visual introduction to ordi
       <img src="assets/euler-method.gif" alt="3Blue1Brown Euler Method Animation" width="100%" />
     </td>
   </tr>
-  <tr>
-    <td>
-      Every point $(\theta, \omega)$ in phase space has a velocity vector showing how angle and angular velocity evolve together. With damping, trajectories spiral inward toward the stable equilibrium $(0, 0)$.
-    </td>
-    <td>
-      Forward Euler follows the local tangent vector for a fixed step $\Delta t$ before re-evaluating. Larger $\Delta t$ values overshoot the curved trajectory and introduce artificial energy drift.
-    </td>
-  </tr>
 </table>
 
 ---
@@ -130,12 +122,12 @@ Both animations below are adapted from *3Blue1Brown* visual introduction to ordi
 
 ### Libraries & Tools Used
 
-| Library / Module | Role in This Project | Specific Functions / Classes Used |
-| :--- | :--- | :--- |
-| **NumPy** | Numerical arrays, trig math, error calculations, and resampling | `np.array`, `np.zeros`, `np.arange`, `np.linspace`, `np.sin`, `np.cos`, `np.radians`, `np.degrees`, `np.interp`, `np.max`, `np.mean`, `np.sqrt` |
-| **SciPy** | High-accuracy ODE reference integrator (`RK45`) | `scipy.integrate.solve_ivp` (`t_span`, `t_eval`, `args`, `rtol`, `atol`) |
-| **Matplotlib (`pyplot`)** | Figure layout, $\theta(t)$ plots, phase portraits, and PNG export | `plt.subplots`, `ax.plot`, `ax.set_aspect`, `ax.grid`, `ax.legend`, `fig.savefig`, `plt.show` |
-| **Matplotlib (`animation`)** | Frame-by-frame pendulum animation and GIF export | `matplotlib.animation.FuncAnimation`, `ani.save(..., writer="pillow")` |
+| Library / Module | Specific Functions / Classes Used |
+| :--- | :--- |
+| **NumPy** | `np.array`, `np.zeros`, `np.arange`, `np.linspace`, `np.sin`, `np.cos`, `np.radians`, `np.degrees`, `np.interp`, `np.max`, `np.mean`, `np.sqrt` |
+| **SciPy** | `scipy.integrate.solve_ivp` (`t_span`, `t_eval`, `args`, `rtol`, `atol`) |
+| **Matplotlib (`pyplot`)** | `plt.subplots`, `ax.plot`, `ax.set_aspect`, `ax.grid`, `ax.legend`, `fig.savefig`, `plt.show` |
+| **Matplotlib (`animation`)** | `matplotlib.animation.FuncAnimation` |
 
 ### Repo Files
 
@@ -144,7 +136,6 @@ Both animations below are adapted from *3Blue1Brown* visual introduction to ordi
 | [`pendulum_physics.py`](pendulum_physics.py) | Defines `PendulumParams` (`g=9.81, L=1.0, m=1.0, b=0.35`), `pendulum_ode`, custom `euler_integrate`, and `angle_to_cartesian`. |
 | [`compare_euler_scipy.py`](compare_euler_scipy.py) | Runs custom Euler vs. `solve_ivp` for `dt = 0.1, 0.02, 0.005` s, prints Max Error & RMSE, and saves `assets/euler_vs_scipy_comparison.png`. |
 | [`animate_pendulum.py`](animate_pendulum.py) | Animates SciPy (`RK45`) vs. coarse Euler (`dt = 0.08 s`) side-by-side with a fading motion trail and live $\theta(t)$ curve (`--save` exports `assets/damped_pendulum.gif`). |
-| [`Damped_Pendulum_Study_Guide.docx`](Damped_Pendulum_Study_Guide.docx) | Printable Word study guide containing the math derivations, study links, and submission checklist. |
 
 ---
 
