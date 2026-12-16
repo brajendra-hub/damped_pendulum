@@ -1,9 +1,3 @@
-"""Compare our custom Forward Euler integrator against SciPy solve_ivp
-across three different time steps for a damped pendulum.
-"""
-
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -11,12 +5,12 @@ from scipy.integrate import solve_ivp
 from pendulum_physics import PendulumParams, euler_integrate, pendulum_ode
 
 
-def run_comparison() -> None:
+def run_comparison():
     params = PendulumParams(g=9.81, L=1.0, m=1.0, b=0.35)
     t_span = (0.0, 12.0)
-    y0 = [np.radians(75.0), 0.0]  # Initial angle 75 deg, released from rest
-
-    # Three time steps to compare: coarse, medium, fine
+    y0 = [np.radians(75.0), 0.0]  # Initial angle 75 deg
+    
+    # Three time steps to compare:
     time_steps = [0.1, 0.02, 0.005]
 
     # High-accuracy SciPy reference curve on a dense time grid
@@ -75,7 +69,7 @@ def run_comparison() -> None:
         ax_time.plot(
             ref_sol.t,
             np.degrees(ref_sol.y[0]),
-            label="SciPy solve_ivp (RK45)",
+            label="SciPy",
             color="tab:blue",
             linewidth=2.0,
         )
@@ -87,9 +81,9 @@ def run_comparison() -> None:
             linestyle="--",
             linewidth=1.5,
         )
-        ax_time.set_title(f"Time Step dt = {dt} s  (Max Error = {np.degrees(max_err):.2f}°)")
-        ax_time.set_xlabel("Time t (s)")
-        ax_time.set_ylabel("Angle θ (deg)")
+        ax_time.set_title(f"Time Step dt = {dt} s")
+        ax_time.set_xlabel("t")
+        ax_time.set_ylabel("θ")
         ax_time.grid(True, alpha=0.3)
         ax_time.legend(loc="upper right", fontsize=9)
 
@@ -98,7 +92,7 @@ def run_comparison() -> None:
         ax_phase.plot(
             np.degrees(ref_sol.y[0]),
             ref_sol.y[1],
-            label="SciPy solve_ivp",
+            label="SciPy",
             color="tab:blue",
             linewidth=1.8,
         )
@@ -111,16 +105,11 @@ def run_comparison() -> None:
             linewidth=1.3,
         )
         ax_phase.set_title(f"Phase Space (dt = {dt} s)")
-        ax_phase.set_xlabel("Angle θ (deg)")
-        ax_phase.set_ylabel("Angular Velocity ω (rad/s)")
+        ax_phase.set_xlabel("θ")
+        ax_phase.set_ylabel("ω")
         ax_phase.grid(True, alpha=0.3)
         ax_phase.legend(loc="upper right", fontsize=9)
 
-    assets_dir = Path(__file__).parent / "assets"
-    assets_dir.mkdir(parents=True, exist_ok=True)
-    output_path = assets_dir / "euler_vs_scipy_comparison.png"
-    fig.savefig(output_path, dpi=150)
-    print(f"\nSaved comparison plot to: {output_path}")
     plt.show()
 
 
