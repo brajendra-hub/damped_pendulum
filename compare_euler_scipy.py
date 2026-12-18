@@ -44,10 +44,10 @@ def run_comparison():
     print("-" * 62)
 
     for row, dt in enumerate(time_steps):
-        # 1. Custom Euler integrator
+        #Custom Euler integrator
         t_euler, y_euler = euler_integrate(pendulum_ode, t_span, y0, dt, params)
 
-        # 2. SciPy evaluated at the exact same time points for error calculation
+        #SciPy evaluated at the exact same time points for error calculation
         scipy_at_dt = solve_ivp(
             pendulum_ode,
             t_span,
@@ -87,7 +87,7 @@ def run_comparison():
         ax_time.grid(True, alpha=0.3)
         ax_time.legend(loc="upper right", fontsize=9)
 
-        # Right column: Phase Portrait (Angular velocity vs. Angle)
+        #Right column: Phase Portrait (Angular velocity vs. Angle)
         ax_phase = axes[row, 1]
         ax_phase.plot(
             np.degrees(ref_sol.y[0]),

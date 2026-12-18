@@ -57,7 +57,7 @@ def setup_figure(L, t_span, max_deg, dt_euler):
         fontweight="bold",
     )
 
-    # Left subplot: physical pendulum motion in 2D space
+    # Left plot: physical pendulum motion in 2D space
     bound = L * 1.25
     ax_sim.set(
         xlim=(-bound, bound),
@@ -70,7 +70,7 @@ def setup_figure(L, t_span, max_deg, dt_euler):
     ax_sim.grid(True, alpha=0.3)
     ax_sim.plot(0, 0, "ko", markersize=6)  # Fixed pivot at the origin
 
-    # Empty artists for the two pendulum rods/bobs, motion trail, and status readout
+
     (rod_scipy,) = ax_sim.plot(
         [], [], "o-", lw=2.5, markersize=12, color="tab:blue", label="SciPy RK45"
     )
@@ -106,8 +106,8 @@ def main():
     params = PendulumParams(g=9.81, L=1.0, m=1.0, b=0.35)
     t_span = (0.0, 12.0)               # Simulate from 0 to 12 seconds
     y0 = [np.radians(75.0), 0.0]       # Initial state: 75 deg angle, 0 rad/s velocity
-    dt_frame = 0.02                    # Frame interval (0.02 s = 50 fps)
-    dt_euler = 0.08                    # Coarse Euler time step to highlight drift
+    dt_frame = 0.02                    # Frame interval (0.02 s for 50 fps)
+    dt_euler = 0.08                    # Euler time step to highlight drift
 
     # Precompute all trajectories and set symmetric y-axis bounds with 10% padding
     t, deg_scipy, deg_euler, (xs, ys), (xe, ye) = compute_motion(
